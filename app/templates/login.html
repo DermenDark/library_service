@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post" class="form">
+    <label>Логин<input name="login" required></label>
+    <label>Пароль<input name="password" type="password" required></label>
+    <button type="submit">Войти</button>
+</form>
+<p class="muted">Регистрации на сайте нет. Учётные записи создаются администратором.</p>
+{% endblock %}

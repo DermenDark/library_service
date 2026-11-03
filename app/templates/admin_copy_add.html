@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Добавить экземпляр{% endblock %}
+{% block content %}
+<h1>Добавить экземпляр</h1>
+<form method="post" class="form">
+    <label>Инвентарный номер<input name="inventory_number" required maxlength="100"></label>
+    <label>Книга<select name="book_id" required>{% for x in books %}<option value="{{ x[0] }}">{{ x[1] }}</option>{% endfor %}</select></label>
+    <label>Дата поступления<input name="acquisition_date" type="date" required></label>
+    <label>Состояние<input name="condition" required value="good"></label>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

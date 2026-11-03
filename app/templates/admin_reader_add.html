@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Создать читателя{% endblock %}
+{% block content %}
+<h1>Создать читателя</h1>
+<form method="post" class="form">
+    <label>ФИО<input name="full_name" required maxlength="300"></label>
+    <label>Логин<input name="login" required maxlength="100"></label>
+    <label>Пароль<input name="password" type="password" required minlength="6"></label>
+    <label>Дата рождения<input name="birth_date" type="date"></label>
+    <label>Город<select name="city_id" id="city" required>{% for x in cities %}<option value="{{ x[0] }}" {% if selected_city|string == x[0]|string %}selected{% endif %}>{{ x[1] }}</option>{% endfor %}</select></label>
+    <label>Улица<select name="street_id" id="street" required>{% for x in streets %}<option value="{{ x[0] }}">{{ x[1] }}</option>{% endfor %}</select></label>
+    <label>Дом<input name="house" required></label>
+    <label>Корпус<input name="building"></label>
+    <label>Квартира<input name="apartment"></label>
+    <label>Телефон<input name="phone"></label>
+    <button type="submit">Создать</button>
+</form>
+<script>
+document.getElementById('city').addEventListener('change', async function () {
+    const response = await fetch('{{ url_for('streets_api') }}?city_id=' + this.value);
+    const data = await response.json();
+    document.getElementById('street').innerHTML = data.streets.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+});
+</script>
+{% endblock %}

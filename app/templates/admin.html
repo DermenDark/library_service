@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<h1>Админ-панель</h1>
+<p>
+    <a class="button" href="{{ url_for('add_book') }}">Добавить книгу</a>
+    <a class="button" href="{{ url_for('add_copy') }}">Добавить экземпляр</a>
+    <a class="button" href="{{ url_for('add_reader') }}">Создать читателя</a>
+    <a class="button" href="{{ url_for('audit') }}">Открыть журнал действий</a>
+</p>
+<h2>Книги</h2>
+<table>
+<tr><th>Название</th><th>Автор</th><th>Жанр</th><th>Экземпляры</th><th>Свободно</th><th>Действия</th></tr>
+{% for b in books %}<tr><td>{{ b.book_name }}</td><td>{{ b.author_name }}</td><td>{{ b.genre_name }}</td><td>{{ b.copies }}</td><td>{{ b.available_copies }}</td><td class="actions">
+<a class="button" href="{{ url_for('edit_book', book_id=b.book_id) }}">Изменить</a>
+<form method="post" action="{{ url_for('delete_book', book_id=b.book_id) }}" class="inline-form" onsubmit="return confirm('Удалить книгу «{{ b.book_name|e }}»?');"><button type="submit">Удалить</button></form>
+</td></tr>{% endfor %}
+</table>
+<h2>Читатели</h2>
+<table>
+<tr><th>ФИО</th><th>Логин</th><th>Телефон</th><th>Город</th><th>Улица</th></tr>
+{% for r in readers %}<tr><td>{{ r.full_name }}</td><td>{{ r.login or '—' }}</td><td>{{ r.phone or '—' }}</td><td>{{ r.city_name }}</td><td>{{ r.street_name }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

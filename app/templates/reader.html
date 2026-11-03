@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Профиль читателя{% endblock %}
+{% block content %}
+<h1>Профиль читателя</h1>
+<p><b>ФИО:</b> {{ reader.full_name }}</p>
+<p><b>Дата рождения:</b> {{ reader.birth_date or '—' }}</p>
+<p><b>Дата регистрации:</b> {{ reader.registration_date }}</p>
+<p><b>Адрес:</b> {{ reader.city_name }}, {{ reader.street_name }}, {{ reader.house }}{% if reader.building %}/{{ reader.building }}{% endif %}{% if reader.apartment %}, кв. {{ reader.apartment }}{% endif %}</p>
+<p><b>Телефон:</b> {{ reader.phone or '—' }}</p>
+<a class="button" href="{{ url_for('subscriptions') }}">Открыть мои выдачи</a>
+{% endblock %}

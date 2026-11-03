@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Журнал действий{% endblock %}
+{% block content %}
+<h1>Журнал действий</h1>
+
+<form method="get" class="filters">
+    <select name="user_id">
+        <option value="">Все пользователи</option>
+        {% for user in users %}
+        <option value="{{ user[0] }}" {% if filters.user_id|string == user[0]|string %}selected{% endif %}>
+            {{ user[1] }} ({{ user[2] }})
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="action">
+        <option value="">Все действия</option>
+        {% for item in actions %}
+        <option value="{{ item }}" {% if filters.action == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+    </select>
+
+    <label>С даты<input type="date" name="date_from" value="{{ filters.date_from }}"></label>
+    <label>По дату<input type="date" name="date_to" value="{{ filters.date_to }}"></label>
+    <label>Количество<input type="number" name="limit" min="1" max="500" value="{{ filters.limit }}"></label>
+    <button type="submit">Применить</button>
+    <a class="button" href="{{ url_for('audit') }}">Сбросить</a>
+</form>
+
+{% if logs %}
+<table class="audit-table">
+    <tr>
+        <th>Дата и время</th>
+        <th>Пользователь</th>
+        <th>Действие</th>
+        <th>Сущность</th>
+        <th>ID</th>
+        <th>IP</th>
+        <th>Детали</th>
+    </tr>
+    {% for item in logs %}
+    <tr>
+        <td>{{ item.occurred_at }}</td>
+        <td>{{ item.login or 'Неавторизованный пользователь' }}{% if item.full_name %}<br><span class="muted">{{ item.full_name }}</span>{% endif %}</td>
+        <td>{{ item.action }}</td>
+        <td>{{ item.entity_type or '—' }}</td>
+        <td>{{ item.entity_id or '—' }}</td>
+        <td>{{ item.ip_address or '—' }}</td>
+        <td><pre class="audit-details">{{ item.details|tojson(indent=2) }}</pre></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>По заданным условиям событий нет.</p>
+{% endif %}
+{% endblock %}

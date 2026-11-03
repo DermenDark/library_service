@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ book.book_name }}{% endblock %}
+{% block content %}
+<h1>{{ book.book_name }}</h1>
+<p><b>Автор:</b> {{ book.author_name }}</p>
+<p><b>Соавторы:</b> {{ book.coauthors or '—' }}</p>
+<p><b>Жанр:</b> {{ book.genre_name }}</p>
+<p><b>Издатель:</b> {{ book.publisher_name }}, {{ book.city_name }}</p>
+<p><b>Год:</b> {{ book.publication_year or '—' }}</p>
+<p><b>Страниц:</b> {{ book.page_count or '—' }}</p>
+<p><b>Цена:</b> {{ book.price or '—' }}</p>
+<p><b>Экземпляров:</b> {{ book.copies }}, свободно: {{ book.available_copies }}</p>
+{% if current_user.get('role') == 'reader' %}
+<form method="post" action="{{ url_for('borrow', book_id=book.book_id) }}" class="inline-form">
+    <label>На дней <input type="number" name="days" value="14" min="1" max="90"></label>
+    <button type="submit" {% if book.available_copies == 0 %}disabled{% endif %}>Взять книгу</button>
+</form>
+{% endif %}
+{% endblock %}

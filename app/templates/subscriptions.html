@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Мои книги{% endblock %}
+{% block content %}
+<h1>Мои книги</h1>
+{% if subscriptions %}
+<table>
+<tr><th>Книга</th><th>Инв. номер</th><th>Выдана</th><th>Вернуть до</th><th>Продление</th><th>Статус</th><th>Действия</th></tr>
+{% for s in subscriptions %}
+<tr>
+    <td>{{ s.book_name }}</td>
+    <td>{{ s.inventory_number }}</td>
+    <td>{{ s.issue_date }}</td>
+    <td>{{ s.planned_return_date }}</td>
+    <td>{{ s.extension_days }}</td>
+    <td>{% if s.actual_return_date %}Возвращена {{ s.actual_return_date }}{% elif s.overdue %}Просрочена{% else %}На руках{% endif %}</td>
+    <td>
+        {% if not s.actual_return_date %}
+        <form method="post" action="{{ url_for('return_subscription', subscription_id=s.subscription_id) }}" class="inline-form"><button>Вернуть</button></form>
+        <form method="post" action="{{ url_for('extend', subscription_id=s.subscription_id) }}" class="inline-form">
+            <input type="number" name="days" value="7" min="1" max="30">
+            <button>Продлить</button>
+        </form>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% else %}<p>Вы ещё ничего не брали.</p>{% endif %}
+{% endblock %}

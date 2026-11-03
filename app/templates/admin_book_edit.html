@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Изменить книгу{% endblock %}
+{% block content %}
+<h1>Изменить книгу</h1>
+<form method="post" class="form">
+    <label>Название<input name="book_name" value="{{ book.book_name }}" required maxlength="300"></label>
+    <label>Год<input name="publication_year" type="number" min="1000" max="2100" value="{{ book.publication_year or '' }}"></label>
+    <label>Страницы<input name="page_count" type="number" min="1" value="{{ book.page_count or '' }}"></label>
+    <label>Цена<input name="price" type="number" min="0" step="0.01" value="{{ book.price or '' }}"></label>
+    <label>Автор<select name="author_id" required>{% for x in authors %}<option value="{{ x[0] }}" {% if book.author_id == x[0] %}selected{% endif %}>{{ x[1] }}</option>{% endfor %}</select></label>
+    <label>Издатель<select name="publisher_id" required>{% for x in publishers %}<option value="{{ x[0] }}" {% if book.publisher_id == x[0] %}selected{% endif %}>{{ x[1] }}</option>{% endfor %}</select></label>
+    <label>Жанр<select name="genre_id" required>{% for x in genres %}<option value="{{ x[0] }}" {% if book.genre_id == x[0] %}selected{% endif %}>{{ x[1] }}</option>{% endfor %}</select></label>
+    <div>
+        <button type="submit">Сохранить</button>
+        <a class="button" href="{{ url_for('admin_panel') }}">Отмена</a>
+    </div>
+</form>
+{% endblock %}
