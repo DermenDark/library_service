@@ -1,112 +1,461 @@
+html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 20px;
-    line-height: 1.45
+    font-family: Arial, sans-serif;
+    line-height: 1.45;
+    color: #20252b;
+    overflow-wrap: anywhere;
 }
 
-a {
-    margin-right: 14px;
-    text-decoration: none
+img,
+svg {
+    max-width: 100%;
+    height: auto;
 }
 
 header {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
     align-items: center;
-    border-bottom: 1px solid #ddd;
+    gap: 10px 14px;
     padding-bottom: 12px;
-    margin-bottom: 20px
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+header a {
+    text-decoration: none;
 }
 
 .user {
     margin-left: auto;
-    color: #666
+    color: #666;
+    overflow-wrap: anywhere;
+}
+
+a {
+    margin-right: 8px;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+main {
+    min-width: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .filters,
 .form {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
-    margin: 15px 0
+    align-items: end;
+    gap: 10px;
+    margin: 15px 0;
 }
 
 .form {
     display: grid;
-    max-width: 520px
+    width: 100%;
+    max-width: 520px;
 }
 
+.filters label,
 .form label {
     display: grid;
-    gap: 4px
+    gap: 4px;
+    min-width: 0;
 }
 
 input,
 select,
 button {
-    padding: 7px;
-    font-size: 14px
+    max-width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font: inherit;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: auto;
 }
 
 .button,
 button {
+    display: inline-block;
     border: 1px solid #aaa;
-    background: #f5f5f5;
+    border-radius: 4px;
     padding: 7px 10px;
-    border-radius: 3px
+    background: #f5f5f5;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: #e8eef4;
+    border-color: #234b70;
+    text-decoration: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #234b70;
+    outline-offset: 2px;
 }
 
 .flash {
     padding: 10px;
     margin: 8px 0;
-    border: 1px solid #ddd
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
 }
 
 .success {
-    background: #f1fff1
+    background: #f1fff1;
 }
 
 .error {
-    background: #fff3f3
+    background: #fff3f3;
 }
 
 .muted {
     color: #666;
-    font-size: 14px
+    font-size: 14px;
 }
 
+/* Таблицы на широком экране остаются обычными таблицами. */
 table {
     width: 100%;
+    max-width: 100%;
+    margin: 15px 0;
     border-collapse: collapse;
-    margin: 15px 0
+    table-layout: auto;
 }
 
 th,
 td {
-    border: 1px solid #ddd;
     padding: 8px;
-    text-align: left
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+th {
+    background: #f3f5f7;
+    font-weight: 700;
+}
+
+.mobile-label {
+    display: none;
 }
 
 .inline-form {
     display: inline-flex;
-    gap: 5px;
+    flex-wrap: wrap;
     align-items: center;
-    margin: 2px
+    gap: 5px;
+    margin: 2px;
+    max-width: 100%;
 }
 
 .inline-form input {
-    width: 65px
+    width: 70px;
 }
+
 .audit-table {
-    min-width: 980px
+    min-width: 0;
+    table-layout: fixed;
+}
+
+.audit-table th:nth-child(1) {
+    width: 13%;
+}
+
+.audit-table th:nth-child(2) {
+    width: 17%;
+}
+
+.audit-table th:nth-child(3) {
+    width: 12%;
+}
+
+.audit-table th:nth-child(4) {
+    width: 10%;
+}
+
+.audit-table th:nth-child(5) {
+    width: 6%;
+}
+
+.audit-table th:nth-child(6) {
+    width: 10%;
+}
+
+.audit-table th:nth-child(7) {
+    width: 32%;
 }
 
 .audit-details {
+    max-width: 100%;
     margin: 0;
     white-space: pre-wrap;
-    font-family: Consolas, monospace;
-    font-size: 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 11px;
+}
+
+/* Планшет: уменьшаем интервалы и размер шрифта, не обрезая содержимое. */
+@media (max-width: 900px) {
+    body {
+        padding: 14px;
+    }
+
+    th,
+    td {
+        padding: 6px 5px;
+        font-size: 13px;
+    }
+
+    .audit-table {
+        font-size: 12px;
+    }
+
+    .audit-details {
+        font-size: 10px;
+    }
+}
+
+/* Телефон: каждая строка таблицы становится карточкой.
+   Все поля/бывшие столбцы остаются видимыми, прокрутка по горизонтали не нужна. */
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 8px 12px;
+        margin-bottom: 14px;
+    }
+
+    header a {
+        margin: 0;
+    }
+
+    header .user {
+        flex: 1 1 100%;
+        order: 3;
+        margin-left: 0;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 9px;
+    }
+
+    .filters input,
+    .filters select,
+    .filters button,
+    .filters .button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form {
+        max-width: none;
+    }
+
+    .form input,
+    .form select,
+    .form button {
+        width: 100%;
+    }
+
+    /* Скрываем визуальную шапку таблицы: названия полей выводятся в каждой карточке. */
+    .responsive-table {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+        border: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+    }
+
+    .responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .responsive-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-table tbody tr {
+        display: block;
+        width: 100%;
+        margin: 0 0 12px;
+        overflow: hidden;
+        border: 1px solid #d7dce1;
+        border-radius: 7px;
+        background: #fff;
+    }
+
+    .responsive-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(5.25rem, 36%) minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 9px;
+        border: 0;
+        border-bottom: 1px solid #edf0f2;
+        font-size: 13px;
+        line-height: 1.35;
+        text-align: left;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .responsive-table tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .mobile-label {
+        display: block;
+        min-width: 0;
+        color: #59636e;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .responsive-table td .button,
+    .responsive-table td button {
+        max-width: 100%;
+        margin: 2px 3px 2px 0;
+        padding: 6px 8px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .responsive-table td .inline-form {
+        display: flex;
+        width: 100%;
+        margin: 3px 0;
+        gap: 5px;
+    }
+
+    .responsive-table td .inline-form input {
+        width: 62px;
+        max-width: 100%;
+    }
+
+    .audit-table th:nth-child(n) {
+        width: auto;
+    }
+
+    .audit-details {
+        max-width: 100%;
+        font-size: 10px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .inline-form {
+        max-width: 100%;
+    }
+
+    .inline-form button {
+        white-space: normal;
+    }
+
+    input,
+    select,
+    button,
+    .button {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 8px;
+    }
+
+    .responsive-table tbody td {
+        grid-template-columns: minmax(4.75rem, 34%) minmax(0, 1fr);
+        gap: 6px;
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    .mobile-label {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 640px) {
+    .responsive-table tbody tr.empty-row td {
+        display: block;
+    }
 }
