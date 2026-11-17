@@ -2,7 +2,7 @@ import os
 import time
 from functools import wraps
 
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, flash, redirect, render_template, request, send_from_directory, session, url_for
 from psycopg import OperationalError, errors
 
 from . import db
@@ -33,8 +33,18 @@ from .services import (
     return_book,
 )
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder=os.path.join(os.path.dirname(__file__), "static"),
+    static_url_path="/static",
+)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
+
+
+@app.get("/favicon.ico")
+def favicon():
+    """Serve the conventional favicon URL as well as Flask static assets."""
+    return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/x-icon")
 
 def login_required(view):
     @wraps(view)
@@ -321,4 +331,4 @@ def wait_for_db(attempts: int = 30, delay: float = 2.0) -> None:
 
 if __name__ == "__main__":
     wait_for_db()
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)

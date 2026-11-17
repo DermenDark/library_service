@@ -130,3 +130,7 @@ docker compose up --build
 - `docs/sql_queries.md` — SQL по INSERT, UPDATE, DELETE и журналированию;
 - `docs/indexes.md` — отчёт об обоснованности индексов;
 - `docs/wireframes.md` — проволочные интерфейсы админ-панели и журнала.
+
+## Selenium UI tests
+
+Для автоматизации браузерных сценариев используется Selenium 4 и Chrome/Chromium. Установка и запуск описаны в [`tests/ui/README.md`](tests/ui/README.md). Selenium Manager самостоятельно подбирает ChromeDriver, поэтому отдельно скачивать драйвер обычно не требуется. UI-тесты запускаются командой `pytest -m ui -v`, используют отдельную PostgreSQL-базу с суффиксом `_test` и сохраняют скриншоты упавших тестов в `artifacts/ui_screenshots/`.
